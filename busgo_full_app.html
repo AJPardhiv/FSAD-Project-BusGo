@@ -1,0 +1,638 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0F1B35;--navy2:#1E2D50;--orange:#D4460A;--orange-lt:#FFF0E8;--orange-dk:#A8350A;
+  --slate:#4A5568;--mist:#F7F8FC;--border:#E2E8F0;--gold:#E09A1A;--green:#16A34A;--purple:#5B21B6;
+  --blue:#1D4ED8;--radius:10px;--radiuslg:16px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--mist);color:var(--navy);font-size:14px}
+.ff{font-family:'Syne',sans-serif}
+
+.app{min-height:100vh;display:flex;flex-direction:column}
+
+.nav{background:#fff;border-bottom:1px solid var(--border);padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:8px;cursor:pointer}
+.brand-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--navy)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nb{background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--slate);padding:6px 12px;border-radius:6px;transition:all .15s}
+.nb:hover{background:var(--mist);color:var(--navy)}
+.nb.act{color:var(--orange);background:var(--orange-lt)}
+.nb.login{background:var(--navy);color:#fff;margin-left:4px}
+.nb.login:hover{background:var(--navy2)}
+
+.hero{background:var(--navy);padding:52px 24px 68px;position:relative;overflow:hidden}
+.hero-orb{position:absolute;border-radius:50%;pointer-events:none}
+.hero-content{max-width:560px;position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(212,70,10,.18);border:1px solid rgba(212,70,10,.35);color:#FFAA80;font-size:11px;font-weight:500;padding:4px 12px;border-radius:100px;margin-bottom:20px}
+.hero h1{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:#fff;line-height:1.08;letter-spacing:-1.5px;margin-bottom:14px}
+.hero h1 span{color:var(--orange)}
+.hero p{font-size:15px;color:rgba(255,255,255,.6);margin-bottom:36px;line-height:1.65;max-width:420px}
+.stats{display:flex;gap:32px}
+.stat-n{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:#fff}
+.stat-l{font-size:12px;color:rgba(255,255,255,.45);margin-top:2px}
+
+.sec{padding:52px 24px}
+.sec-hd{text-align:center;margin-bottom:40px}
+.sec-hd h2{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-.8px;margin-bottom:8px}
+.sec-hd p{color:var(--slate);font-size:14px}
+
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pcard{background:#fff;border-radius:var(--radiuslg);padding:28px 24px;border:1px solid var(--border);cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--ac,var(--orange))}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.1);border-color:transparent}
+.pcard-icon{font-size:36px;margin-bottom:16px;display:block}
+.pcard-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ac,var(--orange));margin-bottom:6px}
+.pcard h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.pcard p{font-size:13px;color:var(--slate);line-height:1.6;margin-bottom:20px}
+.pcard ul{list-style:none;margin-bottom:24px}
+.pcard ul li{font-size:12px;color:var(--slate);padding:3px 0;display:flex;align-items:center;gap:6px}
+.pcard ul li::before{content:'✓';color:var(--ac,var(--orange));font-weight:700;font-size:11px}
+.pcard-btn{width:100%;background:var(--navy);color:#fff;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:10px;border-radius:8px;transition:all .2s}
+.pcard-btn:hover{background:var(--orange)}
+
+.page-hero{background:var(--navy);padding:40px 24px 56px}
+.back{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.8);font-family:'DM Sans',sans-serif;font-size:12px;padding:6px 12px;border-radius:6px;cursor:pointer;margin-bottom:20px;transition:all .2s}
+.back:hover{background:rgba(255,255,255,.18)}
+.pbadge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:12px}
+.page-hero h1{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:#fff;letter-spacing:-1px;margin-bottom:8px}
+.page-hero p{font-size:14px;color:rgba(255,255,255,.55)}
+
+.steps{display:flex;align-items:center;padding:20px 24px 0;max-width:600px}
+.step{display:flex;align-items:center;gap:8px}
+.snum{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.sdone .snum{background:var(--green);color:#fff}
+.sact .snum{background:var(--orange);color:#fff}
+.spend .snum{background:var(--mist);color:var(--slate);border:1.5px solid var(--border)}
+.slabel{font-size:12px;font-weight:500;color:var(--slate)}
+.sact .slabel{color:var(--navy);font-weight:600}
+.sline{flex:1;height:1.5px;background:var(--border);min-width:16px}
+.sline.done{background:var(--green)}
+
+.form-area{padding:0 24px;transform:translateY(-28px)}
+.fcard{background:#fff;border-radius:var(--radiuslg);padding:28px;box-shadow:0 4px 16px rgba(0,0,0,.08);border:1px solid var(--border)}
+.ftitle{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:20px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.frow3{grid-template-columns:1fr 1fr 1fr}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg label{font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.5px}
+.fg input,.fg select{height:42px;padding:0 12px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--navy);background:var(--mist);outline:none;transition:all .2s}
+.fg input:focus,.fg select:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 3px rgba(212,70,10,.08)}
+.fcol2{grid-column:1/-1}
+
+.tog{display:flex;background:var(--mist);border-radius:8px;padding:3px;border:1.5px solid var(--border)}
+.tb{flex:1;padding:8px 10px;border:none;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;color:var(--slate);background:none}
+.tb.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+.pbtn{background:var(--orange);color:#fff;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;padding:13px 32px;border-radius:8px;transition:all .2s;display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+.pbtn:hover{background:var(--orange-dk);transform:translateY(-1px)}
+.pbtn.blue{background:var(--blue)}
+.pbtn.blue:hover{background:#1e40af}
+.pbtn.purp{background:var(--purple)}
+.pbtn.purp:hover{background:#4c1d95}
+.pbtn.full{width:100%;justify-content:center}
+
+.res-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;max-width:860px}
+.rcount{font-size:12px;color:var(--slate);background:#fff;padding:4px 12px;border-radius:100px;border:1px solid var(--border)}
+
+.bcard{background:#fff;border-radius:var(--radius);padding:20px 24px;border:1.5px solid var(--border);margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.05);display:flex;align-items:center;gap:20px;max-width:860px;transition:all .2s;cursor:default}
+.bcard:hover{border-color:var(--orange);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.bicon{width:52px;height:52px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.binfo{flex:1}
+.bname-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.bname{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--navy)}
+.bbadge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;text-transform:uppercase;letter-spacing:.5px}
+.bac{background:#DBEAFE;color:#1D4ED8}
+.bnac{background:#FEF3C7;color:#92400E}
+.brt{font-size:12px;color:var(--slate);margin-bottom:8px}
+.bmeta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bm{font-size:12px;color:var(--slate)}
+.bm strong{color:var(--navy);font-weight:600}
+.bprice{text-align:right;flex-shrink:0}
+.bamt{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--navy)}
+.bamt.blue{color:var(--blue)}
+.bamt.purp{color:var(--purple)}
+.blbl{font-size:11px;color:var(--slate);margin-bottom:10px}
+.bbtn{color:#fff;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:8px 18px;border-radius:6px;transition:all .2s}
+.bbtn.orange{background:var(--orange)}
+.bbtn.blue{background:var(--blue)}
+.bbtn.purp{background:var(--purple)}
+.bbtn:hover{opacity:.88}
+
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px}
+.tg{background:#DCFCE7;color:#15803D}
+.tb2{background:#DBEAFE;color:#1D4ED8}
+.to{background:var(--orange-lt);color:var(--orange-dk)}
+
+.ctag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;background:#DBEAFE;color:#1D4ED8}
+
+.summary{border-radius:var(--radius);padding:16px;margin-bottom:16px}
+.summary-t{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;margin-bottom:12px}
+.drow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)}
+.drow:last-child{border-bottom:none}
+.drow span{font-size:12px;color:var(--slate)}
+.drow strong{font-size:12px;font-weight:600;color:var(--navy)}
+
+.confirm-wrap{background:rgba(15,27,53,.75);display:flex;align-items:center;justify-content:center;padding:32px 24px;min-height:600px}
+.confirm-modal{background:#fff;border-radius:var(--radiuslg);padding:36px 32px;max-width:440px;width:100%;text-align:center}
+.ci{font-size:52px;display:block;margin-bottom:16px}
+.confirm-modal h2{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.confirm-modal p{font-size:14px;color:var(--slate);margin-bottom:20px}
+.driver{background:var(--orange-lt);border:1.5px solid rgba(212,70,10,.2);border-radius:var(--radius);padding:12px 16px;display:flex;align-items:center;gap:10px;margin:16px 0 20px;text-align:left}
+.driver span{font-size:12px;color:var(--slate)}
+.driver strong{font-size:13px;font-weight:700;color:var(--orange-dk)}
+.close-btn{background:var(--navy);color:#fff;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;padding:12px;border-radius:8px;width:100%;transition:all .2s}
+.close-btn:hover{background:var(--orange)}
+
+.stype-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px;margin-bottom:20px}
+.stcard{border:2px solid var(--border);border-radius:var(--radius);padding:24px 20px;cursor:pointer;transition:all .2s;text-align:center}
+.stcard:hover,.stcard.on{border-color:var(--orange);background:var(--orange-lt)}
+.stcard .si{font-size:32px;margin-bottom:10px;display:block}
+.stcard h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.stcard p{font-size:12px;color:var(--slate)}
+
+.counter{display:flex;align-items:center;gap:10px}
+.cbtn{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--navy);transition:all .2s}
+.cbtn:hover{border-color:var(--orange);color:var(--orange)}
+.cnum{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--navy);min-width:28px;text-align:center}
+
+.howgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:700px;margin:0 auto}
+.howcard{text-align:center;padding:24px 16px}
+.how-icon{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;background:var(--orange-lt);border-radius:var(--radius);margin-bottom:14px;font-size:24px}
+.how-num{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.how-t{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.how-p{font-size:12px;color:var(--slate);line-height:1.65}
+
+.white-sec{background:#fff;padding:52px 24px}
+
+.rental-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:860px}
+.rcard{background:#fff;border-radius:var(--radius);padding:16px 20px;border:1.5px solid var(--border);margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.rcard-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.rcard-sub{font-size:11px;color:var(--slate);margin-bottom:8px}
+.rcard-price{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--purple)}
+
+.ftr{background:var(--navy);padding:40px 24px 16px}
+.ftr-inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;margin-bottom:32px}
+.ftr-brand p{margin-top:8px;font-size:12px;color:rgba(255,255,255,.4)}
+.ftr-links h4{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:12px}
+.ftr-links a{display:block;font-size:12px;color:rgba(255,255,255,.55);margin-bottom:8px;cursor:pointer;transition:color .15s}
+.ftr-links a:hover{color:var(--orange)}
+.ftr-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:14px;font-size:11px;color:rgba(255,255,255,.3)}
+</style>
+
+<h2 class="sr-only">BusGo — interactive bus booking app demo with three partitions: today, monthly, and events</h2>
+
+<div class="app" id="app"></div>
+
+<script>
+const S = {page:'home', today:{step:1,from:'',to:'',type:'all',results:[],bus:null,confirmed:false},
+  monthly:{step:1,utype:'Student',org:'',from:'',to:'',timing:'morning',results:[],bus:null,confirmed:false},
+  event:{sub:'',step:1,etype:'',dest:'',date:'',seats:30,results:[],bus:null,confirmed:false,rentalDone:false}};
+
+const buses = {
+  today:[
+    {id:1,name:'Hyderabad Express',type:'AC',dep:'07:30 AM',arr:'09:15 AM',seats:12,price:180,rating:4.8,op:'Vijay Travels'},
+    {id:2,name:'City Rider',type:'Non-AC',dep:'08:00 AM',arr:'09:45 AM',seats:24,price:90,rating:4.4,op:'Sri Sai Travels'},
+    {id:3,name:'Deccan Comfort',type:'AC',dep:'09:30 AM',arr:'11:00 AM',seats:8,price:200,rating:4.9,op:'Royal Coaches'},
+    {id:4,name:'Metro Connect',type:'Non-AC',dep:'10:00 AM',arr:'11:30 AM',seats:30,price:75,rating:4.2,op:'City Bus Services'},
+  ],
+  monthly:[
+    {id:1,name:'Student Express A',dep:'07:00 AM',seats:5,price:1200,op:'Green Routes',timing:'morning',rating:4.7},
+    {id:2,name:'Campus Connect B',dep:'08:15 AM',seats:10,price:1100,op:'City Transit',timing:'morning',rating:4.5},
+    {id:3,name:'Office Shuttle X',dep:'09:00 AM',seats:8,price:1500,op:'Corporate Bus Co.',timing:'morning',rating:4.8},
+    {id:4,name:'Evening Star C',dep:'05:30 PM',seats:15,price:1050,op:'Green Routes',timing:'evening',rating:4.3},
+    {id:5,name:'Dusk Rider D',dep:'06:45 PM',seats:7,price:1300,op:'Sri Travels',timing:'evening',rating:4.6},
+  ],
+  event:[
+    {id:1,name:'Luxury Maharaja Coach',cap:45,price:12000,fac:['AC','WiFi','Entertainment'],rating:4.9,contact:'+91 99887 76655',op:'Elite Coaches Pvt Ltd'},
+    {id:2,name:'Grand Celebration Bus',cap:40,price:9500,fac:['AC','Sound System'],rating:4.7,contact:'+91 88776 65544',op:'Wedding Rides'},
+    {id:3,name:'Standard Tour Coach',cap:50,price:7000,fac:['AC','Luggage Space'],rating:4.5,contact:'+91 77665 54433',op:'Tour Express'},
+    {id:4,name:'Mini Party Bus',cap:22,price:5500,fac:['AC','LED Lighting'],rating:4.6,contact:'+91 66554 43322',op:'City Event Rides'},
+  ],
+  rental:[
+    {id:101,name:'AC Luxury Sleeper',cap:35,rate:8000,f:['AC','Sleeper','GPS'],owner:'Ramesh B.'},
+    {id:102,name:'Mini Bus 20 Seater',cap:20,rate:3500,f:['Non-AC','Luggage Rack'],owner:'Priya Travels'},
+    {id:103,name:'Semi-Sleeper Coach',cap:45,rate:6000,f:['AC','Semi-Sleeper','TV'],owner:'Kumar Transports'},
+  ]
+};
+
+function r(){document.getElementById('app').innerHTML=render()}
+
+function stepHtml(steps,cur,colr){
+  const cc=colr||'var(--orange)';
+  return`<div class="steps">${steps.map((l,i)=>{
+    const n=i+1,cls=cur>n?'sdone':cur===n?'sact':'spend';
+    return`<div class="step ${cls}"><div class="snum">${cur>n?'✓':n}</div><div class="slabel">${l}</div></div>${i<steps.length-1?`<div class="sline ${cur>n+1?'done':''}"></div>`:''}`
+  }).join('')}</div>`
+}
+
+function busCards(arr,color,label){
+  return arr.map(b=>`<div class="bcard">
+    <div class="bicon" style="background:${color==='blue'?'#EFF6FF':color==='purp'?'#F5F3FF':'var(--orange-lt)'}">${color==='purp'?'🎪':'🚌'}</div>
+    <div class="binfo">
+      <div class="bname-row">
+        <span class="bname">${b.name}</span>
+        ${b.type?`<span class="bbadge ${b.type==='AC'?'bac':'bnac'}">${b.type}</span>`:''}
+        <span class="tag tg">★ ${b.rating}</span>
+        ${b.cap?`<span class="tag tb2">👥 ${b.cap} seats</span>`:''}
+      </div>
+      <div class="brt">${b.op||b.operator||''}</div>
+      <div class="bmeta">
+        ${b.dep?`<div class="bm">🕐 <strong>${b.dep}</strong>${b.arr?' – '+b.arr:''}</div>`:''}
+        ${b.seats?`<div class="bm">💺 <strong>${b.seats} ${label==='passes'?'passes':'seats'}</strong> available</div>`:''}
+        ${b.fac?b.fac.map(f=>`<span class="ctag">${f}</span>`).join(''):''}
+      </div>
+    </div>
+    <div class="bprice">
+      <div class="bamt ${color}">${b.price?'₹'+b.price.toLocaleString('en-IN'):(b.rate?'₹'+b.rate.toLocaleString('en-IN'):'')}
+      </div>
+      <div class="blbl">${label==='passes'?'per month':label==='day'?'per day':'per seat'}</div>
+      <button class="bbtn ${color}" onclick="bookBus(${b.id},'${color}')">${label==='passes'?'Get Pass':label==='day'?'Book Bus':'Book Seat'}</button>
+    </div>
+  </div>`).join('');
+}
+
+function navHtml(){
+  const p=S.page;
+  return`<nav class="nav">
+    <div class="brand" onclick="go('home')"><span style="font-size:20px">🚌</span><span class="brand-name">BusGo</span></div>
+    <div class="nav-links">
+      <button class="nb ${p==='today'?'act':''}" onclick="go('today')">Today</button>
+      <button class="nb ${p==='monthly'?'act':''}" onclick="go('monthly')">Monthly</button>
+      <button class="nb ${p==='event'?'act':''}" onclick="go('event')">Events</button>
+      <button class="nb login">Sign In</button>
+    </div>
+  </nav>`;
+}
+
+function render(){
+  const n=navHtml();
+  const p=S.page;
+  if(p==='home')return n+homePage();
+  if(p==='today')return n+todayPage();
+  if(p==='monthly')return n+monthlyPage();
+  if(p==='event')return n+eventPage();
+  return n;
+}
+
+function homePage(){
+  return`<div>
+  <div class="hero">
+    <div class="hero-content">
+      <div class="badge">⚡ India's Fastest Bus Booking Platform</div>
+      <h1>Travel Smart.<br><span>Book Buses</span><br>Instantly.</h1>
+      <p>From daily commutes to special events — we have the right bus for every journey. Trusted by 50,000+ passengers across Hyderabad.</p>
+      <div class="stats">
+        <div><div class="stat-n">500+</div><div class="stat-l">Buses Available</div></div>
+        <div><div class="stat-n">50K+</div><div class="stat-l">Happy Riders</div></div>
+        <div><div class="stat-n">120+</div><div class="stat-l">Routes Covered</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-hd"><h2>What Are You Looking For?</h2><p>Choose the booking type that fits your travel need</p></div>
+    <div class="pgrid">
+      ${[
+        {ic:'🗓️',lbl:'Same-Day Travel',t:'Book for Today',d:'Spontaneous travel made simple. Browse available buses for today, pick your ride, and you\'re on your way.',f:['Real-time seat availability','AC & Non-AC options','Instant booking confirmation','Driver contact details'],p:'today',ac:'var(--orange)'},
+        {ic:'📅',lbl:'Daily Commuters',t:'Monthly Pass',d:'For students and employees who travel daily. Get a monthly pass and enjoy stress-free, affordable commutes.',f:['Student & employee plans','Morning/Evening routes','Fixed monthly pricing','Dedicated bus assignment'],p:'monthly',ac:'var(--blue)'},
+        {ic:'🎉',lbl:'Special Occasions',t:'Event Booking',d:'Planning a trip, wedding, or school tour? Book entire buses or list yours for rent to other event organizers.',f:['Weddings & tours','School/corporate trips','List your bus for rent','Custom pricing & routes'],p:'event',ac:'var(--purple)'},
+      ].map(c=>`<div class="pcard" style="--ac:${c.ac}" onclick="go('${c.p}')">
+        <span class="pcard-icon">${c.ic}</span>
+        <div class="pcard-label">${c.lbl}</div>
+        <h3>${c.t}</h3>
+        <p>${c.d}</p>
+        <ul>${c.f.map(f=>`<li>${f}</li>`).join('')}</ul>
+        <button class="pcard-btn">Book Now →</button>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="white-sec">
+    <div class="sec-hd"><h2>How BusGo Works</h2><p>Three simple steps to your next journey</p></div>
+    <div class="howgrid">
+      ${[{n:'01',ic:'🔍',t:'Search & Filter',d:'Enter your route and preferences. We show all available buses instantly.'},
+         {n:'02',ic:'💳',t:'Select & Pay',d:'Pick your bus, review pricing, and complete secure online payment.'},
+         {n:'03',ic:'📱',t:'Get Confirmed',d:'Receive instant confirmation with bus details and driver contact.'}
+      ].map(h=>`<div class="howcard"><div class="how-icon">${h.ic}</div><div class="how-num">Step ${h.n}</div><div class="how-t">${h.t}</div><p class="how-p">${h.d}</p></div>`).join('')}
+    </div>
+  </div>
+  <div class="ftr">
+    <div class="ftr-inner">
+      <div class="ftr-brand"><span class="brand-name" style="color:#fff">🚌 BusGo</span><p>Connecting cities, one ride at a time.</p></div>
+      <div class="ftr-links"><h4>Services</h4><a onclick="go('today')">Same-Day Travel</a><a onclick="go('monthly')">Monthly Pass</a><a onclick="go('event')">Event Booking</a></div>
+      <div class="ftr-links"><h4>Company</h4><a href="#">About Us</a><a href="#">Contact</a><a href="#">Privacy Policy</a></div>
+    </div>
+    <div class="ftr-bottom">© 2025 BusGo. All rights reserved.</div>
+  </div>
+  </div>`;
+}
+
+function todayPage(){
+  const s=S.today;
+  const stops=['Secunderabad','Ameerpet','Hitech City','Kukatpally','LB Nagar','Miyapur','Dilsukhnagar'];
+  const dests=['Charminar','Banjara Hills','Madhapur','Gachibowli','Uppal','Mehdipatnam','ECIL'];
+  const today=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  let body='';
+  if(s.confirmed&&s.bus){
+    body=`<div class="confirm-wrap"><div class="confirm-modal">
+      <span class="ci">✅</span><h2>Booking Confirmed!</h2><p>Your seat has been reserved successfully.</p>
+      <div class="summary" style="background:var(--mist)"><div class="summary-t">🎫 Booking Details</div>
+        ${[['Bus',s.bus.name],['Route',s.from+' → '+s.to],['Departure',s.bus.dep],['Type',s.bus.type],['Operator',s.bus.op],['Amount Paid','₹'+s.bus.price]].map(([k,v])=>`<div class="drow"><span>${k}</span><strong>${v}</strong></div>`).join('')}
+      </div>
+      <div class="driver"><span style="font-size:20px">📞</span><div><span>Driver's Contact</span><br><strong>+91 98765 43210 (Ravi Kumar)</strong></div></div>
+      <button class="close-btn" onclick="resetToday()">Done — Back to Home</button>
+    </div></div>`;
+  } else if(s.step===1){
+    body=`<div class="form-area"><div class="fcard">
+      <div class="ftitle">Where are you travelling today?</div>
+      <div class="frow">
+        <div class="fg"><label>Pickup Location</label>
+          <select id="tf" onchange="S.today.from=this.value">
+            <option value="">Select pickup stop</option>${stops.map(x=>`<option ${s.from===x?'selected':''}>${x}</option>`).join('')}
+          </select></div>
+        <div class="fg"><label>Destination</label>
+          <select id="tt" onchange="S.today.to=this.value">
+            <option value="">Select destination</option>${dests.map(x=>`<option ${s.to===x?'selected':''}>${x}</option>`).join('')}
+          </select></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Bus Type</label>
+          <div class="tog">
+            <button class="tb ${s.type==='all'?'on':''}" onclick="S.today.type='all';r()">All Buses</button>
+            <button class="tb ${s.type==='ac'?'on':''}" onclick="S.today.type='ac';r()">AC Only</button>
+            <button class="tb ${s.type==='non-ac'?'on':''}" onclick="S.today.type='non-ac';r()">Non-AC Only</button>
+          </div></div>
+        <div class="fg"><label>Date</label><input type="text" value="${today}" disabled style="opacity:.6;cursor:not-allowed"></div>
+      </div>
+      <button class="pbtn" onclick="todaySearch()">Search Available Buses →</button>
+    </div></div>`;
+  } else if(s.step===2){
+    const res=s.type==='all'?buses.today:buses.today.filter(b=>b.type===(s.type==='ac'?'AC':'Non-AC'));
+    body=`<div style="padding:0 24px 60px">
+      <div class="res-hdr"><div><h2 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--navy)">${s.from} → ${s.to}</h2><p style="font-size:12px;color:var(--slate)">Today · ${today}</p></div><span class="rcount">${res.length} buses found</span></div>
+      ${busCards(res,'orange','seat')}
+      <button class="back" onclick="S.today.step=1;r()" style="margin-top:8px">← Modify Search</button>
+    </div>`;
+  } else if(s.step===3&&s.bus){
+    const b=s.bus;
+    body=`<div style="padding:0 24px 60px"><div class="fcard" style="max-width:520px">
+      <div class="ftitle">Complete Your Booking</div>
+      <div class="summary" style="background:#FFF8F5;border:1.5px solid rgba(212,70,10,.15)">
+        <div class="summary-t" style="color:var(--orange-dk)">📋 Trip Summary</div>
+        ${[['Bus',b.name],['Route',s.from+' → '+s.to],['Departure',b.dep],['Type',b.type],['Fare','₹'+b.price]].map(([k,v])=>`<div class="drow"><span>${k}</span><strong>${v}</strong></div>`).join('')}
+      </div>
+      <div class="frow" style="margin-top:16px"><div class="fg"><label>Full Name</label><input type="text" placeholder="Your full name"></div><div class="fg"><label>Phone</label><input type="tel" placeholder="+91 9876543210"></div></div>
+      <div class="fg" style="margin-bottom:16px"><label>UPI ID / Card Number</label><input type="text" placeholder="Enter UPI ID or card number"></div>
+      <button class="pbtn full" onclick="S.today.confirmed=true;r()">💳 Pay ₹${b.price} & Confirm</button>
+    </div></div>`;
+  }
+
+  return`<div>
+    <div class="page-hero">
+      <div class="page-hero-inner">
+        <button class="back" onclick="go('home')">← Back to Home</button>
+        <div class="pbadge" style="background:rgba(212,70,10,.18);border:1px solid rgba(212,70,10,.3);color:#FFAA80">🗓️ Same-Day Travel</div>
+        <h1>Book a Bus for Today</h1>
+        <p>Real-time availability across all routes. ${today}.</p>
+      </div>
+    </div>
+    ${!s.confirmed?stepHtml(['Search Route','Choose Bus','Payment'],s.step):''}
+    ${body}
+  </div>`;
+}
+
+function monthlyPage(){
+  const s=S.monthly;
+  const stops=['Ameerpet','Kukatpally','Miyapur','Secunderabad','SR Nagar','KPHB','Bachupally'];
+  const dests=['Hitech City','Madhapur','Gachibowli','Nanakramguda','ECIL','Uppal','Pocharam'];
+
+  let body='';
+  if(s.confirmed&&s.bus){
+    const exp=new Date(Date.now()+30*86400000).toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
+    body=`<div class="confirm-wrap"><div class="confirm-modal">
+      <span class="ci">🎫</span><h2>Pass Activated!</h2><p>Your monthly commuter pass is active and ready to use.</p>
+      <div class="summary" style="background:#EFF6FF;border:1.5px solid #BFDBFE"><div class="summary-t" style="color:#1E3A8A">🗓️ Pass Details</div>
+        ${[['Bus',s.bus.name],['Type',s.utype+' Monthly Pass'],[s.utype==='Student'?'College':'Company',s.org],['Route',s.from+' → '+s.to],['Valid Until',exp],['Amount Paid','₹'+s.bus.price.toLocaleString('en-IN')]].map(([k,v])=>`<div class="drow"><span>${k}</span><strong>${v}</strong></div>`).join('')}
+      </div>
+      <div class="driver"><span style="font-size:20px">📞</span><div><span>Bus Driver Contact</span><br><strong>+91 87654 32109 (Suresh G.)</strong></div></div>
+      <button class="close-btn" onclick="resetMonthly()">Done — Back to Home</button>
+    </div></div>`;
+  } else if(s.step===1){
+    body=`<div class="form-area"><div class="fcard">
+      <div class="ftitle">Tell Us About Yourself</div>
+      <div class="fg" style="margin-bottom:16px"><label>I am a</label>
+        <div class="tog" style="max-width:300px">
+          <button class="tb ${s.utype==='Student'?'on':''}" onclick="S.monthly.utype='Student';r()">🎓 Student</button>
+          <button class="tb ${s.utype==='Employee'?'on':''}" onclick="S.monthly.utype='Employee';r()">💼 Employee</button>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>${s.utype==='Student'?'College / University Name':'Company Name'}</label>
+          <input type="text" placeholder="${s.utype==='Student'?'e.g. JNTU Hyderabad':'e.g. TCS, Infosys'}" value="${s.org}" onchange="S.monthly.org=this.value" oninput="S.monthly.org=this.value"></div>
+        <div class="fg"><label>Preferred Timing</label>
+          <div class="tog">
+            <button class="tb ${s.timing==='morning'?'on':''}" onclick="S.monthly.timing='morning';r()">🌅 Morning</button>
+            <button class="tb ${s.timing==='evening'?'on':''}" onclick="S.monthly.timing='evening';r()">🌆 Evening</button>
+          </div></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Pickup Location</label>
+          <select onchange="S.monthly.from=this.value"><option value="">Select stop</option>${stops.map(x=>`<option ${s.from===x?'selected':''}>${x}</option>`).join('')}</select></div>
+        <div class="fg"><label>Destination</label>
+          <select onchange="S.monthly.to=this.value"><option value="">Select destination</option>${dests.map(x=>`<option ${s.to===x?'selected':''}>${x}</option>`).join('')}</select></div>
+      </div>
+      <button class="pbtn blue" onclick="monthlySearch()">Find Monthly Buses →</button>
+    </div></div>`;
+  } else if(s.step===2){
+    const res=buses.monthly.filter(b=>b.timing===s.timing);
+    body=`<div style="padding:0 24px 60px">
+      <div class="res-hdr"><div><h2 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700">${s.from} → ${s.to}</h2><p style="font-size:12px;color:var(--slate)">${s.utype} at ${s.org||'your institution'} · ${s.timing==='morning'?'Morning':'Evening'} buses</p></div><span class="rcount">${res.length} available</span></div>
+      ${busCards(res,'blue','passes')}
+      <button class="back" onclick="S.monthly.step=1;r()" style="margin-top:8px">← Edit Profile</button>
+    </div>`;
+  } else if(s.step===3&&s.bus){
+    const exp=new Date(Date.now()+30*86400000).toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
+    body=`<div style="padding:0 24px 60px"><div class="fcard" style="max-width:520px">
+      <div class="ftitle">Purchase Monthly Pass</div>
+      <div class="summary" style="background:#EFF6FF;border:1.5px solid #BFDBFE">
+        <div class="summary-t" style="color:#1E3A8A">📋 Pass Summary</div>
+        ${[['Bus',s.bus.name],['Type',s.utype+' Pass'],[s.utype==='Student'?'College':'Company',s.org||'—'],['Route',s.from+' → '+s.to],['Timing',s.timing==='morning'?'Morning':'Evening'],['Valid For','1 Month'],['Monthly Fare','₹'+s.bus.price.toLocaleString('en-IN')]].map(([k,v])=>`<div class="drow"><span>${k}</span><strong>${v}</strong></div>`).join('')}
+      </div>
+      <div class="frow" style="margin-top:16px"><div class="fg"><label>Full Name</label><input type="text" placeholder="Your full name"></div><div class="fg"><label>Phone</label><input type="tel" placeholder="+91 9876543210"></div></div>
+      <div class="fg" style="margin-bottom:16px"><label>UPI ID</label><input type="text" placeholder="Enter UPI ID"></div>
+      <button class="pbtn blue full" onclick="S.monthly.confirmed=true;r()">💳 Pay ₹${s.bus.price.toLocaleString('en-IN')} & Activate</button>
+    </div></div>`;
+  }
+
+  return`<div>
+    <div class="page-hero" style="background:linear-gradient(135deg,#1E3A8A,#1D4ED8)">
+      <button class="back" onclick="go('home')">← Back to Home</button>
+      <div class="pbadge" style="background:rgba(59,130,246,.2);border:1px solid rgba(59,130,246,.35);color:#93C5FD">📅 Monthly Pass</div>
+      <h1>Monthly Commuter Pass</h1>
+      <p>Reliable daily travel for students and employees. Save more, stress less.</p>
+    </div>
+    ${!s.confirmed?stepHtml(['Your Profile','Choose Bus','Payment'],s.step):''}
+    ${body}
+  </div>`;
+}
+
+function eventPage(){
+  const s=S.event;
+  const etypes=['Wedding','School Trip','Corporate Tour','Family Outing','Pilgrimage','Sports Event','Other'];
+
+  let body='';
+
+  if(!s.sub){
+    body=`<div style="padding:40px 24px">
+      <div class="sec-hd" style="text-align:left;margin-bottom:24px"><h2 style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--navy)">What would you like to do?</h2></div>
+      <div class="stype-grid">
+        <div class="stcard" onclick="S.event.sub='book';r()"><span class="si">🎟️</span><h3>Book for an Event</h3><p>Hire a bus for weddings, trips, or any special occasion.</p></div>
+        <div class="stcard" onclick="S.event.sub='list';r()"><span class="si">🚌</span><h3>List My Bus for Rent</h3><p>Bus owner? List your vehicle and earn by renting it.</p></div>
+      </div>
+    </div>`;
+
+  } else if(s.sub==='book'){
+    if(s.confirmed&&s.bus){
+      body=`<div class="confirm-wrap"><div class="confirm-modal">
+        <span class="ci">🎊</span><h2>Event Booked!</h2><p>Your bus is reserved. Time to celebrate!</p>
+        <div class="summary" style="background:#F5F3FF;border:1.5px solid #DDD6FE"><div class="summary-t" style="color:#4C1D95">🎫 Booking Confirmation</div>
+          ${[['Bus',s.bus.name],['Event',s.etype],['Destination',s.dest],['Passengers',s.seats],['Operator',s.bus.op],['Paid','₹'+s.bus.price.toLocaleString('en-IN')]].map(([k,v])=>`<div class="drow"><span>${k}</span><strong>${v}</strong></div>`).join('')}
+        </div>
+        <div class="driver"><span style="font-size:20px">📞</span><div><span>Driver Contact</span><br><strong>${s.bus.contact} (Mohan Das)</strong></div></div>
+        <button class="close-btn" onclick="resetEvent()">Done — Back to Home</button>
+      </div></div>`;
+    } else if(s.step===1){
+      body=`<div style="padding:0 24px">
+        ${stepHtml(['Event Details','Select Bus','Payment'],s.step)}
+        <div class="form-area" style="padding:0"><div class="fcard" style="margin-top:20px">
+          <div class="ftitle">Tell us about your event</div>
+          <div class="frow">
+            <div class="fg"><label>Event Type</label>
+              <select onchange="S.event.etype=this.value"><option value="">Select event type</option>${etypes.map(t=>`<option ${s.etype===t?'selected':''}>${t}</option>`).join('')}</select></div>
+            <div class="fg"><label>Event Date</label><input type="date" value="${s.date}" onchange="S.event.date=this.value"></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>Destination / Venue</label>
+              <input type="text" placeholder="e.g. Tirupati, Ooty, Goa" value="${s.dest}" oninput="S.event.dest=this.value"></div>
+            <div class="fg"><label>Number of Passengers</label>
+              <div class="counter" style="margin-top:6px">
+                <button class="cbtn" onclick="S.event.seats=Math.max(10,S.event.seats-5);r()">−</button>
+                <span class="cnum">${s.seats}</span>
+                <button class="cbtn" onclick="S.event.seats=Math.min(60,S.event.seats+5);r()">+</button>
+                <span style="font-size:12px;color:var(--slate)">passengers</span>
+              </div></div>
+          </div>
+          <button class="pbtn purp" onclick="eventSearch()">Find Event Buses →</button>
+        </div></div>
+      </div>`;
+    } else if(s.step===2){
+      body=`<div style="padding:20px 24px 60px">
+        ${stepHtml(['Event Details','Select Bus','Payment'],s.step)}
+        <div class="res-hdr" style="margin-top:16px"><div><h2 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700">Buses for ${s.etype||'your event'}</h2><p style="font-size:12px;color:var(--slate)">${s.dest||'Destination'} · ${s.seats} passengers</p></div><span class="rcount">${s.results.length} found</span></div>
+        ${busCards(s.results,'purp','day')}
+        <button class="back" onclick="S.event.step=1;r()">← Edit Details</button>
+      </div>`;
+    } else if(s.step===3&&s.bus){
+      body=`<div style="padding:0 24px 60px">
+        ${stepHtml(['Event Details','Select Bus','Payment'],s.step)}
+        <div class="fcard" style="max-width:520px;margin-top:16px">
+          <div class="ftitle">Confirm Event Booking</div>
+          <div class="summary" style="background:#F5F3FF;border:1.5px solid #DDD6FE">
+            <div class="summary-t" style="color:#4C1D95">🎉 Event Summary</div>
+            ${[['Bus',s.bus.name],['Event',s.etype],['Destination',s.dest],['Passengers',s.seats],['Total Cost','₹'+s.bus.price.toLocaleString('en-IN')]].map(([k,v])=>`<div class="drow"><span>${k}</span><strong>${v}</strong></div>`).join('')}
+          </div>
+          <div class="frow" style="margin-top:16px">
+            <div class="fg"><label>Organizer Name</label><input type="text" placeholder="Your full name"></div>
+            <div class="fg"><label>Contact</label><input type="tel" placeholder="+91 9876543210"></div>
+          </div>
+          <div class="fg" style="margin-bottom:16px"><label>Special Requirements</label><input type="text" placeholder="Decorations, specific stop…"></div>
+          <div class="fg" style="margin-bottom:16px"><label>UPI ID</label><input type="text" placeholder="Enter UPI ID"></div>
+          <button class="pbtn purp full" onclick="S.event.confirmed=true;r()">💳 Pay ₹${s.bus.price.toLocaleString('en-IN')} & Confirm</button>
+        </div>
+      </div>`;
+    }
+
+  } else if(s.sub==='list'){
+    if(s.rentalDone){
+      body=`<div class="confirm-wrap"><div class="confirm-modal">
+        <span class="ci">🚌</span><h2>Bus Listed!</h2><p>Your bus is now live on BusGo. Event organizers can find and book it.</p>
+        <div class="summary" style="background:var(--mist)"><div class="summary-t">📋 Listing Details</div>
+          <div class="drow"><span>Status</span><strong style="color:var(--green)">Active</strong></div>
+          <div class="drow"><span>Visibility</span><strong>Public — searchable by all</strong></div>
+        </div>
+        <button class="close-btn" onclick="resetEvent()">Done — Back to Home</button>
+      </div></div>`;
+    } else {
+      body=`<div style="padding:24px">
+        <div class="rental-grid">
+          <div>
+            <div class="fcard">
+              <div class="ftitle">List Your Bus for Rent</div>
+              <div class="fg" style="margin-bottom:14px"><label>Bus Name / Model</label><input type="text" placeholder="e.g. Tata Starbus AC 45-Seater"></div>
+              <div class="frow">
+                <div class="fg"><label>Seating Capacity</label><input type="number" placeholder="e.g. 45"></div>
+                <div class="fg"><label>Daily Rate (₹)</label><input type="number" placeholder="e.g. 8000"></div>
+              </div>
+              <div class="fg" style="margin-bottom:14px"><label>Facilities</label><input type="text" placeholder="AC, WiFi, GPS, Entertainment"></div>
+              <div class="fg" style="margin-bottom:14px"><label>Owner / Operator Name</label><input type="text" placeholder="Your name or business name"></div>
+              <div class="fg" style="margin-bottom:14px"><label>Contact Number</label><input type="tel" placeholder="+91 9876543210"></div>
+              <div class="fg" style="margin-bottom:20px"><label>Available From</label><input type="date"></div>
+              <button class="pbtn purp full" onclick="S.event.rentalDone=true;r()">🚌 List My Bus</button>
+            </div>
+          </div>
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:16px">Currently Listed Buses</div>
+            ${buses.rental.map(b=>`<div class="rcard">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                <div class="rcard-name">${b.name}</div>
+                <div class="rcard-price">₹${b.rate.toLocaleString('en-IN')}/day</div>
+              </div>
+              <div class="rcard-sub">By ${b.owner} · ${b.cap} seats</div>
+              <div>${b.f.map(f=>`<span class="ctag" style="margin-right:4px">${f}</span>`).join('')}</div>
+            </div>`).join('')}
+          </div>
+        </div>
+        <button class="back" onclick="S.event.sub='';r()" style="margin-top:8px">← Choose Different Option</button>
+      </div>`;
+    }
+  }
+
+  return`<div>
+    <div class="page-hero" style="background:linear-gradient(135deg,#4C1D95,#6D28D9)">
+      <button class="back" onclick="go('home')">← Back to Home</button>
+      <div class="pbadge" style="background:rgba(139,92,246,.2);border:1px solid rgba(139,92,246,.35);color:#C4B5FD">🎉 Special Events</div>
+      <h1>Event Bus Booking</h1>
+      <p>Book luxury buses for events or list your bus for rental. Perfect for every occasion.</p>
+    </div>
+    ${body}
+    ${s.sub&&!s.confirmed&&!s.rentalDone?`<div style="padding:0 24px 16px"><button class="back" onclick="S.event.sub='';S.event.step=1;r()">← Choose Different Option</button></div>`:''}
+  </div>`;
+}
+
+function go(page){S.page=page;window.scrollTo(0,0);r()}
+function todaySearch(){
+  S.today.from=document.getElementById('tf')?.value||S.today.from;
+  S.today.to=document.getElementById('tt')?.value||S.today.to;
+  if(!S.today.from||!S.today.to){alert('Please select pickup and destination.');return;}
+  S.today.step=2;r();
+}
+function monthlySearch(){
+  if(!S.monthly.from||!S.monthly.to){alert('Please select pickup and destination.');return;}
+  S.monthly.step=2;r();
+}
+function eventSearch(){
+  if(!S.event.dest||!S.event.etype){alert('Please fill event type and destination.');return;}
+  S.event.results=buses.event;S.event.step=2;r();
+}
+function bookBus(id,color){
+  if(color==='orange'){const b=buses.today.find(x=>x.id===id);if(b){S.today.bus=b;S.today.step=3;r();}}
+  else if(color==='blue'){const b=buses.monthly.find(x=>x.id===id);if(b){S.monthly.bus=b;S.monthly.step=3;r();}}
+  else if(color==='purp'){const b=buses.event.find(x=>x.id===id);if(b){S.event.bus=b;S.event.step=3;r();}}
+}
+function resetToday(){S.today={step:1,from:'',to:'',type:'all',results:[],bus:null,confirmed:false};go('home')}
+function resetMonthly(){S.monthly={step:1,utype:'Student',org:'',from:'',to:'',timing:'morning',results:[],bus:null,confirmed:false};go('home')}
+function resetEvent(){S.event={sub:'',step:1,etype:'',dest:'',date:'',seats:30,results:[],bus:null,confirmed:false,rentalDone:false};go('home')}
+
+r();
+</script>

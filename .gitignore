@@ -1,0 +1,12 @@
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Java
+backend/target/
+
+# Logs
+*.log
+
+# Local tooling
+tools/

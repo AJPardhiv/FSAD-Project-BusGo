@@ -1,0 +1,45 @@
+flowchart TD
+    A[User Opens BusGo Frontend React] --> B{Choose Partition}
+
+    B --> C[Today Partition Same-Day Travel]
+    B --> D[Monthly Partition Students and Employees]
+    B --> E[Event Partition Special Bookings]
+
+    C --> C1[Enter Pickup Destination Bus Type]
+    C1 --> C2[Frontend Calls GET /api/today/search]
+    C2 --> C3[Backend Returns Available Buses]
+    C3 --> C4[User Selects Bus and Pays]
+    C4 --> C5[Frontend Calls POST /api/book]
+    C5 --> C6[Show Confirmation Bus and Driver Contact]
+
+    D --> D1[Select Student or Employee and Organization]
+    D1 --> D2[Enter Route and Timing Morning Evening]
+    D2 --> D3[Frontend Calls GET /api/monthly/search]
+    D3 --> D4[Backend Returns Monthly Buses]
+    D4 --> D5[User Selects Bus and Pays Monthly Pass]
+    D5 --> D6[Frontend Calls POST /api/book]
+    D6 --> D7[Show Pass Confirmation and Driver Contact]
+
+    E --> E0{Choose Mode}
+    E0 --> E1[Book for Event]
+    E0 --> E2[Give for Rental]
+
+    E1 --> E11[Enter Event Type Destination Passenger Count]
+    E11 --> E12[Frontend Calls GET /api/event/search]
+    E12 --> E13[Backend Returns Event Buses with Facilities and Price]
+    E13 --> E14[User Selects Bus and Pays]
+    E14 --> E15[Frontend Calls POST /api/book]
+    E15 --> E16[Show Event Confirmation and Driver Contact]
+
+    E2 --> E21[Owner Enters Bus Rental Details]
+    E21 --> E22[Frontend Calls POST /api/rentals]
+    E22 --> E23[Backend Saves Rental Listing]
+    E23 --> E24[Frontend Calls GET /api/rentals]
+    E24 --> E25[Public Rental List Displayed]
+
+    C6 --> F[Unified Booking Experience]
+    D7 --> F
+    E16 --> F
+    E25 --> F
+
+    F --> G[Faculty Demo Ready Professional Full-Stack App]
